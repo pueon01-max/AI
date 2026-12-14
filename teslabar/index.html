@@ -162,6 +162,25 @@ p{text-wrap:pretty}
 #view p,#view dd,#view figcaption{text-wrap:balance}
 #view .insight em,#view .insight strong,#view h2 em,#view h3 em,#view blockquote em,#view .big strong,#view .big em{white-space:nowrap}
 </style>
+<style>
+.tb-board{margin:clamp(56px,7vw,96px) 0 0}
+.tb-board a{display:block;border-radius:22px;overflow:hidden;border:1px solid rgba(0,0,0,.08);box-shadow:0 40px 90px -40px rgba(80,10,50,.45);background:#f4f4f4}
+.tb-board img{display:block;width:100%;height:auto}
+.tb-board figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:15px}
+.tb-board figcaption span{opacity:.6}
+.tb-qr{text-align:left;background:radial-gradient(45% 55% at 78% 50%,rgba(255,79,168,.32),transparent 70%),radial-gradient(circle,#1d0f19 1.6px,transparent 2px) 0 0/9px 9px,#050307;color:#fff4fa}
+.tb-qr-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,6vw,96px);align-items:center}
+.tb-qr-eb{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ff4fa8;border:1px solid rgba(255,79,168,.45);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.tb-qr h2{font-size:clamp(38px,5.2vw,72px);line-height:1.12;letter-spacing:-.035em;font-weight:600;margin:0}
+.tb-qr h2 em{font-style:normal;color:#ff4fa8;text-shadow:0 0 24px rgba(255,79,168,.6)}
+.tb-qr-txt>p:not(.tb-qr-eb){font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#b9a9b5;margin:22px 0 0;max-width:30em}
+.tb-qr-btn{display:inline-flex;margin-top:30px;padding:14px 24px;border-radius:999px;background:#ff4fa8;color:#050307;font-weight:600;text-decoration:none;box-shadow:0 0 34px rgba(255,79,168,.55);font-size:15px}
+.tb-qr-card{display:grid;justify-items:center;gap:14px;padding:22px 22px 18px;border-radius:28px;background:#fff4fa;border:3px solid #ff4fa8;box-shadow:0 0 0 8px rgba(255,79,168,.12),0 0 70px rgba(255,79,168,.55);text-decoration:none;transform:rotate(2deg);transition:transform .35s}
+.tb-qr-card:hover{transform:rotate(0) scale(1.03)}
+.tb-qr-card img{display:block;width:clamp(240px,26vw,360px);height:auto;image-rendering:pixelated}
+.tb-qr-card span{font-size:14px;letter-spacing:.16em;font-weight:600;color:#e0328c}
+@media(max-width:760px){.tb-qr-in{grid-template-columns:1fr;justify-items:center;text-align:center}.tb-qr-txt>p:not(.tb-qr-eb){margin-inline:auto}.tb-qr-card{transform:none}}
+</style>
 </head><body>
 <meta charset="utf-8">
 <title>Tesla Bar · 손예진 포트폴리오</title>
@@ -701,6 +720,10 @@ const CASES = {
         solution: "정면 사진으로 옆 · 위 · 아래 · 뒷면을 만들어 입체로 세우고, 여섯 제품 모두 같은 <strong>프리즘 글라스 세팅값</strong>으로 맞췄습니다. 휴대폰에서는 제품이 반원으로 펼쳐지도록 따로 배치했습니다." }
     ],
     compare: null,
+    board: ["img/figma-board.jpg", "실제 작업한 피그마 보드", "업계 조사 · 레퍼런스 · 디자인 시스템 · 상세페이지 시안 · 포스터와 사진 작업을 한 파일 안에 모두 펼쳐 두고 작업했습니다. 누르면 크게 볼 수 있습니다."],
+    qr: { url: "https://pueon01-max.github.io/teslabar/", img: "img/qr.svg", label: "Tesla Bar LED Board",
+      title: "스캔 후<br>한번 <em>구경해 보세요</em>.",
+      note: "휴대폰 카메라로 QR을 찍으면 LED 보드 웹사이트가 바로 열립니다. 여섯 개 중 하나를 골라 보고, 레버를 당겨 오늘의 맛도 뽑아 보세요." },
     reflection: {
       quote: "제품을 파는 페이지가 아니라,<br><em>고르고 싶은</em> 쇼룸으로.",
       learnings: [
@@ -978,8 +1001,9 @@ function renderCase(key) {
   ${compare}
   ${vsHtml(c.versus, sec)}
   ${finaleHtml(c.finale)}
-  <section class="rb room" id="ch-learn" data-ch="LEARN"><div class="wrap">${sec("Process", "LEARN")}<ol class="proc">${proc}</ol></div></section>
+  <section class="rb room" id="ch-learn" data-ch="LEARN"><div class="wrap">${sec("Process", "LEARN")}<ol class="proc">${proc}</ol>${c.board ? `<figure class="tb-board"><a href="${c.board[0]}" target="_blank" rel="noopener"><img src="${c.board[0]}" alt="${c.board[1]}" loading="lazy"></a><figcaption><b>${c.board[1]}</b><span>${c.board[2]}</span></figcaption></figure>` : ""}</div></section>
   <section class="rb room" style="padding-top:0"><div class="wrap">${sec("Reflection")}<div class="refl"><blockquote>${c.reflection.quote}</blockquote><div class="learn">${learn}</div></div></div></section>
+  ${c.qr ? `<section class="ra room tb-qr"><div class="wrap"><div class="tb-qr-in"><div class="tb-qr-txt"><p class="tb-qr-eb">Live · ${c.qr.label}</p><h2>${c.qr.title}</h2><p>${c.qr.note}</p><a class="tb-qr-btn" href="${c.qr.url}" target="_blank" rel="noopener">${c.qr.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a></div><a class="tb-qr-card" href="${c.qr.url}" target="_blank" rel="noopener" aria-label="${c.qr.label} 열기"><img src="${c.qr.img}" alt="${c.qr.label}로 연결되는 QR 코드"><span>SCAN ME ♥</span></a></div></div></section>` : ""}
   <div class="rb"><div class="wrap foot">${c.logo ? `<img class="foot-logo" src="${c.logo[0]}" alt="${c.logo[1]}">` : `<span>${c.meta[1]}</span>`}<span>${c.meta[2]}</span></div></div>`;
 
 
