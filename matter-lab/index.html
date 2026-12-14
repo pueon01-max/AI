@@ -772,7 +772,7 @@ const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[
 /* Intent map + Problem→Fix board. fixes[i] lines up with decisions[i]; pts = [x%, y%, decision index] on the finished screen. */
 const FX = {
   matter: {
-    intent: { kind: "web", src: "img/hero.jpg", title: "작업 화면 한 장에 담은 <b>세 가지 결정</b>", pts: [[79.8, 79, 0], [47, 56, 1], [20, 95.5, 2]] },
+    intent: { kind: "web", src: "img/hero.jpg", title: "핵심 기능 <b>3가지</b>", pts: [[79.8, 79, 0], [47, 56, 1], [20, 95.5, 2]] },
     fixes: [["globe", "Browser Only", "블렌더 모델링 · 크레딧이 드는 3D AI", "사진 4장 → 브라우저에서 바로 3D"],
             ["sparkle", "Material Look", "밋밋한 기본 재질", "유리 투과 · 무지개 막 · 빛 분산 룩"],
             ["eye", "Fixed Blockers", "헤일로가 날개처럼 붙고, 윈도우에서 안 보임", "헤일로 분리 · 어느 컴퓨터에서나 보이게"]] }
@@ -972,7 +972,7 @@ function renderCase(key) {
     </div></section>`;
   }
   const fixboard = fx ? `<section class="ra room" id="ch-what" data-ch="WHAT"><div class="wrap">${sec("Problem → Fix", "WHAT")}<h2 class="fxb-t">${c.fixTitle || "What changed"}</h2>
-      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 한 장에 정리했습니다."}</p>
+      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 정리했습니다."}</p>
       <div class="fxb">${fx.fixes.map(([icon, kw, p, f]) => `<div class="fx"><div class="ring">${ic(icon)}<b>${kw}</b></div><span class="kwm">${kw}</span>
         <div class="pill p"><i>✕</i><span>${p}</span></div><span class="arw" aria-hidden="true">→</span><div class="pill f"><i>✓</i><span>${f}</span></div></div>`).join("")}</div>
     </div></section>` : "";

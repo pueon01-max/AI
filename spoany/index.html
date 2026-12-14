@@ -752,7 +752,7 @@ const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[
 /* Intent map + Problem→Fix board. fixes[i] lines up with decisions[i]; pts = [x%, y%, decision index] on the finished screen. */
 const FX = {
   spoany: {
-    intent: { kind: "web", src: "img/app-edit.jpg", title: "편집 화면 한 장에 담은 <b>네 가지 결정</b>", pts: [[55, 41, 0], [94.5, 21.7, 1], [15, 62, 2], [24, 12, 3]] },
+    intent: { kind: "web", src: "img/app-edit.jpg", title: "핵심 기능 <b>4가지</b>", pts: [[55, 41, 0], [94.5, 21.7, 1], [15, 62, 2], [24, 12, 3]] },
     fixes: [["eye", "Real Quality", "화질과 가독성이 떨어지는 생성 이미지", "코드로 그린 선명한 홍보물"],
             ["sparkle", "Wellness Mood", "레퍼런스를 따라가는 무드", "기존 시스템 + 웰니스 감성의 변주"],
             ["layers", "One Template", "홍보물마다 처음부터 다시", "같은 템플릿, 다른 내용"],
@@ -953,7 +953,7 @@ function renderCase(key) {
     </div></section>`;
   }
   const fixboard = fx ? `<section class="ra room" id="ch-what" data-ch="WHAT"><div class="wrap">${sec("Problem → Fix", "WHAT")}<h2 class="fxb-t">${c.fixTitle || "What changed"}</h2>
-      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 한 장에 정리했습니다."}</p>
+      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 정리했습니다."}</p>
       <div class="fxb">${fx.fixes.map(([icon, kw, p, f]) => `<div class="fx"><div class="ring">${ic(icon)}<b>${kw}</b></div><span class="kwm">${kw}</span>
         <div class="pill p"><i>✕</i><span>${p}</span></div><span class="arw" aria-hidden="true">→</span><div class="pill f"><i>✓</i><span>${f}</span></div></div>`).join("")}</div>
     </div></section>` : "";

@@ -665,7 +665,7 @@ const CASES = {
       insightNote: "왼쪽 사진은 싱가포르 몰에서 직접 찍은 장면이고, 앞쪽 사람들의 얼굴은 흐리게 처리했습니다. 표의 수치는 원문 페이지에서 다시 확인한 것만 남겼습니다."
     },
     fixTitle: "What I planned",
-    fixSub: "싱가포르에서 본 문제와, 그걸 풀기 위해 기획한 장치를 한 장에 정리했습니다.",
+    fixSub: "싱가포르에서 본 문제와, 그걸 풀기 위해 기획한 장치를 정리했습니다.",
     process: [
       ["Find", "아비브가 동남아 B2B 사업에 관심이 많은 것을 보고, 싱가포르에서 직접 본 몰 풍경과 친구들의 이야기를 연결해 팝업을 떠올렸습니다."],
       ["Research", "시장조사와 사실 확인을 많이 거쳐야 했기 때문에, 조사한 내용을 .MD 파일로 먼저 정리했습니다. 수치는 원문에서 다시 확인하고 맞지 않는 것은 고치거나 뺐습니다."],
@@ -785,7 +785,7 @@ const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[
 /* Intent map + Problem→Fix board. fixes[i] lines up with decisions[i]; pts = [x%, y%, decision index] on the finished screen. */
 const FX = {
   abib: {
-    intent: { kind: "web", src: "img/w03.jpg", title: "한정판 화면 한 장에 담은 <b>기획</b>", pts: [[71, 12, 0], [31, 42, 1], [79, 84, 3], [79, 72, 5]] },
+    intent: { kind: "web", src: "img/w03.jpg", title: "핵심 기능 <b>4가지</b>", pts: [[71, 12, 0], [31, 42, 1], [79, 84, 3], [79, 72, 5]] },
     fixes: [["bookmark", "SG Only", "어디서나 살 수 있는 아비브", "싱가포르에서만 · 1인 1개 한정판"],
             ["drop", "Orchid Stick", "넓게 퍼진 휴대용 제품군", "20안 → 양란 창을 낸 작은 선스틱"],
             ["declutter", "Wordmark → Form", "이유를 설명하기 어려운 형태", "워드마크 그리드 → 몸통 · 세로 창"],
@@ -989,7 +989,7 @@ function renderCase(key) {
     </div></section>`;
   }
   const fixboard = fx ? `<section class="ra room" id="ch-what" data-ch="WHAT"><div class="wrap">${sec("Problem → Fix", "WHAT")}<h2 class="fxb-t">${c.fixTitle || "What changed"}</h2>
-      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 한 장에 정리했습니다."}</p>
+      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 정리했습니다."}</p>
       <div class="fxb">${fx.fixes.map(([icon, kw, p, f]) => `<div class="fx"><div class="ring">${ic(icon)}<b>${kw}</b></div><span class="kwm">${kw}</span>
         <div class="pill p"><i>✕</i><span>${p}</span></div><span class="arw" aria-hidden="true">→</span><div class="pill f"><i>✓</i><span>${f}</span></div></div>`).join("")}</div>
     </div></section>` : "";

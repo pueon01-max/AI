@@ -974,7 +974,7 @@ function renderCase(key) {
     </div></section>`;
   }
   const fixboard = fx ? `<section class="ra room" id="ch-what" data-ch="WHAT"><div class="wrap">${sec("Problem → Fix", "WHAT")}<h2 class="fxb-t">${c.fixTitle || "What changed"}</h2>
-      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 한 장에 정리했습니다."}</p>
+      <p class="fxb-sub">${c.fixSub || "아쉬웠던 점과 바꾼 점을 정리했습니다."}</p>
       <div class="fxb">${fx.fixes.map(([icon, kw, p, f]) => `<div class="fx"><div class="ring">${ic(icon)}<b>${kw}</b></div><span class="kwm">${kw}</span>
         <div class="pill p"><i>✕</i><span>${p}</span></div><span class="arw" aria-hidden="true">→</span><div class="pill f"><i>✓</i><span>${f}</span></div></div>`).join("")}</div>
     </div></section>` : "";
