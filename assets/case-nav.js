@@ -6,7 +6,8 @@
     ["matter-lab", "02 Matter Lab", "matter"],
     ["luckin", "03 Luckin Campaign", "luckin-campaign"],
     ["pueon", "04 PueON!", "pueon"],
-    ["abib", "05 Abib Pop-up", "abib"]
+    ["abib", "05 Abib Pop-up", "abib"],
+    ["teslabar", "06 Tesla Bar", "teslabar"]
   ];
   var here = location.pathname.split("/").filter(Boolean);
   var cur = "";
